@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>packpeel</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/Users/REPLACE_ME/packpeel/target/release/packpeel</string>
+    </array>
+    <!-- .env를 이 디렉터리에 둔다 (권한 600). REPLACE_ME를 사용자명으로 고친다. -->
+    <key>WorkingDirectory</key>
+    <string>/Users/REPLACE_ME/packpeel</string>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>StandardOutPath</key>
+    <string>/Users/REPLACE_ME/Library/Logs/packpeel.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/REPLACE_ME/Library/Logs/packpeel.log</string>
+</dict>
+</plist>

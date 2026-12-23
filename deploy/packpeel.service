@@ -1,0 +1,16 @@
+[Unit]
+Description=packpeel Telegram sticker converter bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# .env를 이 디렉터리에 둔다 (권한 600, 소유자는 실행 사용자와 동일).
+WorkingDirectory=/home/REPLACE_ME/packpeel
+ExecStart=/usr/local/bin/packpeel
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target

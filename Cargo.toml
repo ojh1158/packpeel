@@ -1,0 +1,32 @@
+[package]
+name = "packpeel"
+version = "0.1.0"
+edition = "2021"
+description = "텔레그램 스티커 변환·팩 생성 봇 (PNG/GIF 변환, 디시콘·카카오 → 스티커 팩)"
+repository = "https://github.com/ojh1158/packpeel"
+license = "MIT"
+
+[[bin]]
+name = "packpeel"
+path = "src/main.rs"
+
+[lib]
+name = "packpeel_lib"
+path = "src/lib.rs"
+
+[dependencies]
+# rustls만 사용: OpenSSL(native-tls)에 링크하지 않는다.
+teloxide = { version = "0.17", default-features = false, features = ["rustls", "ctrlc_handler"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time", "process", "fs", "io-util"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["fmt", "env-filter"] }
+dotenvy = "0.15"
+thiserror = "2"
+serde_json = "1"
+# teloxide가 이미 쓰는 reqwest 0.12와 feature를 합친다. TLS는 rustls만.
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls"] }
+zip = { version = "9", default-features = false, features = ["deflate"] }
+flate2 = "1"
+image = { version = "0.25", default-features = false, features = ["png", "gif"] }
+dotlottie-rs = "0.1"
+tempfile = "3"

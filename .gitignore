@@ -1,0 +1,13 @@
+/target
+.env
+.env.*
+!.env.example
+push.sh
+*.prev
+packpeel.prev
+*.orig
+*.rej
+*.log
+.DS_Store
+__pycache__/
+*.pyc
